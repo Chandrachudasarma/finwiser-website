@@ -102,7 +102,7 @@
             "name": "Can I revoke my consent later?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, at any time, and you do not need to ask Finwiser. Open the Account Aggregator app you used to approve the connection, find the consent, and withdraw it. Finwiser loses access immediately — the data simply stops arriving, because the rail will not carry it without a live consent. Your data is deleted from Finwiser's active systems within 72 hours."
+              "text": "Yes, at any time, and you do not need to ask Finwiser. Open the Account Aggregator app you used to approve the connection, find the consent, and withdraw it. Finwiser loses access immediately — the data simply stops arriving, because the rail will not carry it without a live consent. When you delete your Finwiser account, we delete your data, except the few records the law makes us keep."
             }
           },
           {
@@ -150,10 +150,6 @@
     ]
   }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
 
   <!-- The design system. Every token, every type role, the grid, the two
        buttons and the one card live here — and nowhere else on the site. -->
@@ -459,6 +455,8 @@
       .site-footer__top { grid-template-columns: 1fr; gap: 28px; }
     }
   </style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/home/fonts/Inter-latin-var.woff2" crossorigin>
+<link rel="stylesheet" href="/inner.css">
 </head>
 <body>
 
@@ -467,63 +465,9 @@
   <!-- ============================================================ -->
   <!-- §1 — NAV                                                      -->
   <!-- ============================================================ -->
-  <header class="fw-nav" role="banner">
-    <div class="fw-nav__inner">
-      <!-- Nav logo — the 3D lockup, split by size on the README §8 rule.
-           MEASURED, not assumed (src/12-flat-lockup.py): the head's ink is
-           1:1 with the lockup's height, so a 30px nav logo is a 30px head.
-             phone   nav logo 30px -> head 30px. A 48px head needs a 247px
-                     lockup = 63% of a 390px viewport, over the 40% cap, so
-                     the phone gets finwiser-logo-flat.svg (5.2 KB, crisp at
-                     30px where the render is mud).
-             >=1024  nav logo 48px -> head 48px, the rule is met, and the
-                     247px lockup fits a 64px bar at 75%. Served as rasters,
-                     not the SVG: the lockup SVG embeds a 52 KB WebP, where
-                     112h/168h WebP are 16.4/25.8 KB and cover 2x/3x.
-           Both artworks share viewBox 329.95 x 64.04 (aspect 5.152), so the
-           two are drop-in swaps and nothing reflows at the breakpoint. -->
-      <a class="fw-nav__logo" href="/" aria-label="Finwiser home">
-        <picture class="fw-nav__logo-pic">
-          <source media="(min-width: 1024px)" type="image/webp"
-                  srcset="assets/finwy-3d/raster/finwiser-logo-3d-112h.webp 577w,
-                          assets/finwy-3d/raster/finwiser-logo-3d-168h.webp 866w"
-                  sizes="248px">
-          <img class="fw-nav__logo-img fw-nav__logo-img--pos"
-               src="assets/finwy-3d/finwiser-logo-flat.svg"
-               alt="Finwiser" width="330" height="64" decoding="async">
-        </picture>
-        <picture class="fw-nav__logo-pic">
-          <source media="(min-width: 1024px)" type="image/webp"
-                  srcset="assets/finwy-3d/raster/finwiser-logo-3d-reversed-112h.webp 577w,
-                          assets/finwy-3d/raster/finwiser-logo-3d-reversed-168h.webp 866w"
-                  sizes="248px">
-          <img class="fw-nav__logo-img fw-nav__logo-img--rev"
-               src="assets/finwy-3d/finwiser-logo-flat-reversed.svg"
-               alt="" width="330" height="64" decoding="async" aria-hidden="true">
-        </picture>
-      </a>
-      <button class="fw-nav__toggle" type="button" aria-controls="fw-nav-menu" aria-expanded="false" aria-label="Open menu">
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-      </button>
-      <div class="fw-nav__scrim" aria-hidden="true"></div>
-      <nav id="fw-nav-menu" class="fw-nav__menu" aria-label="Primary">
-        <ul class="fw-nav__list">
-          <li style="--li:0"><a class="fw-nav__link" href="/#acc">What it does</a></li>
-          <li style="--li:1"><a class="fw-nav__link" href="/#acc">How it works</a></li>
-          <li style="--li:2"><a class="fw-nav__link" href="/#cost">Pricing</a></li>
-          <li style="--li:3"><a class="fw-nav__link" href="/#cost">Team</a></li>
-          <li style="--li:4"><a class="fw-nav__link" href="/faq.html">Help</a></li>
-          <li style="--li:5" class="fw-nav__item--page"><a class="fw-nav__link fw-nav__link--page" href="/surplus-calculator.html">Calculator</a></li>
-          <li style="--li:6" class="fw-nav__item--page"><a class="fw-nav__link fw-nav__link--page" href="/account-aggregator.html" aria-current="page">Account Aggregator</a></li>
-          <li style="--li:7"><a class="fw-nav__cta" href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <header class="nav"><a href="/"><img width="330" height="64" src="/assets/home/img/logo.svg" alt="Finwiser home"></a><nav aria-label="Main"><a href="/#acc">What Finwy does</a><a href="/#safe">Safety</a><a href="/#cost">Price</a><a href="/complaints.html">Complaints 0/0</a></nav><a class="home-btn" href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></header>
 
-  <main id="main">
+  <main id="main" class="big">
 
     <!-- ============================================================ -->
     <!-- §2 — HERO                                                     -->
@@ -680,8 +624,8 @@
             and the period you agreed to.</li>
           <li><strong>Withdraw it.</strong> Finwiser loses access immediately &mdash; the data simply stops arriving,
             because the rail will not carry it without a live consent.</li>
-          <li><strong>Your data is deleted</strong> from Finwiser&rsquo;s active systems within 72 hours. To remove your
-            Finwiser account entirely, use <a href="delete-account.html">delete your account</a>.</li>
+          <li><strong>Want your data erased too?</strong> <a href="delete-account.html">Delete your account</a>. We delete your
+            data, except the few records the law makes us keep.</li>
         </ol>
       </div>
     </section>
@@ -769,8 +713,7 @@
             <div class="faq__answer body">
               <p>Yes, at any time, and you do not need to ask Finwiser. Open the Account Aggregator app you used to
               approve the connection, find the consent, and withdraw it. Finwiser loses access immediately &mdash; the
-              data simply stops arriving, because the rail will not carry it without a live consent. Your data is
-              deleted from Finwiser&rsquo;s active systems within 72 hours.</p>
+              data simply stops arriving, because the rail will not carry it without a live consent. When you delete your Finwiser account, we delete your data, except the few records the law makes us keep.</p>
             </div>
           </details>
           <details class="faq__item">
@@ -841,62 +784,10 @@
   <!-- ============================================================ -->
   <!-- §11 — FOOTER                                                  -->
   <!-- ============================================================ -->
-  <footer class="site-footer" role="contentinfo" data-theme="dark">
-    <div class="site-footer__inner">
-      <div class="site-footer__top">
-        <div class="site-footer__brand">
-          <h3>Finwiser</h3>
-          <p>An AI-powered, SEBI-regulated Financial Operating System for India&rsquo;s middle class. For the salaried Indians the industry forgot.</p>
-        </div>
-        <nav class="site-footer__col" aria-label="Footer &mdash; Product">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=org.finwiser.app" target="_blank" rel="noopener noreferrer">Google Play</a></li>
-            <li><a href="/surplus-calculator.html">Surplus calculator</a></li>
-            <li><a href="/account-aggregator.html">Account Aggregator</a></li>
-            <li><a href="/#cost">Pricing</a></li>
-            <li><a href="/#acc">How it works</a></li>
-            <li><a href="/#cost">Team</a></li>
-            <li><a href="/faq.html">Help</a></li>
-            <li><a href="/fw-deck-2026/">For investors &mdash; read the deck</a></li>
-          </ul>
-        </nav>
-        <nav class="site-footer__col" id="legal" aria-label="Footer &mdash; Compliance">
-          <h3>Compliance</h3>
-          <ul>
-            <li><a href="terms.html">Terms &amp; Conditions</a></li>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="investor-charter.html">Investor Charter</a></li>
-            <li><a href="investment-advisory-agreement.html">Advisory Agreement</a></li>
-            <li><a href="disclosures.html">Disclosures</a></li>
-            <li><a href="disclosures.html#section-9">Compliance Audit</a></li>
-            <li><a href="complaints.html">Grievances</a></li>
-            <li><a href="accessibility.html">Accessibility</a></li>
-          </ul>
-        </nav>
-        <nav class="site-footer__col" aria-label="Footer &mdash; Account">
-          <h3>Account</h3>
-          <ul>
-            <li><a href="delete-account.html">Delete your account</a></li>
-            <li><a href="/faq.html">Help</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="site-footer__legal">
-        <p><strong>Chandrachuda Sarma Yemmanuru (Proprietor: Finwiser)</strong> &middot; SEBI Registered Investment Adviser &middot; Reg. No. INA000021331 &middot; BSE Enlistment 2408 &middot; NISM Reg. NISM-202500082015</p>
-        <p>Principal / Registered Office: H.No. 181, 14th Cross, Bluejay Atmosphere Phase II, Andhrahalli Main Road, Nagasandra Post, Bengaluru &ndash; 560073, Karnataka, India.</p>
-        <p>Grievance Redressal Officer: Chandrachuda Sarma Yemmanuru &middot; <a href="mailto:helpdesk@finwiser.org">helpdesk@finwiser.org</a> &middot; +91 88012 94657 &middot; Acknowledgement T+1 working day &middot; Resolution target T+7 &middot; Outer limit T+21 working days.</p>
-        <p><em>Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.</em></p>
-        <p>For grievances unresolved by the Adviser, escalate via SEBI SCORES at <a href="https://scores.sebi.gov.in" target="_blank" rel="noopener noreferrer">scores.sebi.gov.in</a> or the SmartODR platform at <a href="https://smartodr.in" target="_blank" rel="noopener noreferrer">smartodr.in</a>. SEBI Toll-Free: 1800 22 7575 / 1800 266 7575.</p>
-      </div>
-
-      <div class="site-footer__copyright">
-        <span>&copy; 2025&ndash;2026 Finwiser. All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="home-foot"><div class="cols"><div><img width="330" height="64" src="/assets/home/img/logo-rev.svg" alt="Finwiser"></div>
+ <ul><li><a href="/faq.html">Questions and help</a></li><li><a href="/surplus-calculator.html">Try it with your own amount</a></li><li><a href="/account-aggregator.html">How Account Aggregator works</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="/delete-account.html">Delete your account</a></li><li><a href="/fw-deck-2026/">For investors</a></li></ul>
+ <ul><li><a href="/terms.html">Terms and conditions</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/investor-charter.html">Investor charter</a></li><li><a href="/investment-advisory-agreement.html">Advisory agreement</a></li><li><a href="/disclosures.html">Disclosures and compliance audit</a></li><li><a href="/complaints.html">Grievances and complaints data</a></li></ul></div>
+ <div class="law"><p>Chandrachuda Sarma Yemmanuru (Proprietor: Finwiser). SEBI Registered Investment Adviser, Reg. No. INA000021331. BSE Enlistment 2408. NISM Reg. NISM-202500082015.</p><p>Principal / Registered Office: H.No. 181, 14th Cross, Bluejay Atmosphere Phase II, Andhrahalli Main Road, Nagasandra Post, Bengaluru – 560073, Karnataka, India.</p><p>Grievance Redressal Officer: Chandrachuda Sarma Yemmanuru, helpdesk@finwiser.org, +91 88012 94657. Acknowledgement T+1 working day, resolution target T+7, outer limit T+21 working days. Unresolved: scores.sebi.gov.in or smartodr.in. SEBI Toll-Free: 1800 22 7575 / 1800 266 7575.</p><p>Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p><p>Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.</p><p>© 2025–2026 Finwiser. All rights reserved.</p></div></footer>
 
   <script>
     /* ---- Nav: hamburger. Same contract as index.html — the page under the
@@ -956,7 +847,7 @@
     /* ---- Nav material: hairline after 8px, and the ground of the section
        under the bar. Two IntersectionObservers, no scroll handler. ---- */
     (function () {
-      var nav = document.querySelector('.fw-nav');
+      var nav = document.querySelector('.nav');
       if (!nav || !('IntersectionObserver' in window)) return;
 
       var sentinel = document.createElement('div');
@@ -1007,10 +898,10 @@
   document.addEventListener('focusin', function (e) {
     var el = e.target;
     if (!el || el === document.body || !el.getBoundingClientRect) return;
-    if (el.closest && el.closest('.fw-nav, .fw-totop, .skip-link')) return;
+    if (el.closest && el.closest('.nav, .fw-totop, .skip-link')) return;
     var r = el.getBoundingClientRect();
     if (!r.width && !r.height) return;
-    var nav = document.querySelector('.fw-nav');
+    var nav = document.querySelector('.nav');
     var top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
     var tall = r.height > window.innerHeight - top - 32;
     if (r.top >= top && (r.bottom <= window.innerHeight || (tall && r.top <= window.innerHeight / 2))) return;

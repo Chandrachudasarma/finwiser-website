@@ -38,9 +38,6 @@
   <meta name="twitter:image:alt" content="Finwiser — Three minutes. Your full picture. SEBI Registered Investment Adviser INA000021331.">
   <title>Accessibility Statement — Finwiser</title>
   <meta name="description" content="Finwiser's accessibility commitment under SEBI Circular SEBI/HO/ITD-1/ITD_VIAP/P/CIR/2025/111. WCAG 2.1 AA, IS 17802:2022, GIGW 3.0.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@1,500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/legal.css">
   <!-- Breadcrumb (SEO §8.5) -->
@@ -69,6 +66,8 @@
     ]
   }
   </script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/home/fonts/Inter-latin-var.woff2" crossorigin>
+<link rel="stylesheet" href="/inner.css">
 </head>
 <body data-theme="light">
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -77,59 +76,7 @@
   <!-- §1 — NAV  (markup mirrors index.html §1; asset and section    -->
   <!--      links are absolute so the bar works from any depth)      -->
   <!-- ============================================================ -->
-  <header class="fw-nav" id="top" role="banner">
-    <div class="fw-nav__inner">
-      <!-- Nav logo — the 3D lockup, split by size on the README §8 rule.
-           MEASURED, not assumed (src/12-flat-lockup.py): the head's ink is
-           1:1 with the lockup's height, so a 30px nav logo is a 30px head.
-             phone   nav logo 30px -> head 30px. A 48px head needs a 247px
-                     lockup = 63% of a 390px viewport, over the 40% cap, so
-                     the phone gets finwiser-logo-flat.svg (5.2 KB, crisp at
-                     30px where the render is mud).
-             >=1024  nav logo 48px -> head 48px, the rule is met, and the
-                     247px lockup fits a 64px bar at 75%. Served as rasters,
-                     not the SVG: the lockup SVG embeds a 52 KB WebP, where
-                     112h/168h WebP are 16.4/25.8 KB and cover 2x/3x.
-           Both artworks share viewBox 329.95 x 64.04 (aspect 5.152), so the
-           two are drop-in swaps and nothing reflows at the breakpoint. -->
-      <a class="fw-nav__logo" href="/" aria-label="Finwiser home">
-        <picture class="fw-nav__logo-pic">
-          <source media="(min-width: 1024px)" type="image/webp"
-                  srcset="/assets/finwy-3d/raster/finwiser-logo-3d-112h.webp 577w,
-                          /assets/finwy-3d/raster/finwiser-logo-3d-168h.webp 866w"
-                  sizes="248px">
-          <img class="fw-nav__logo-img fw-nav__logo-img--pos"
-               src="/assets/finwy-3d/finwiser-logo-flat.svg"
-               alt="Finwiser" width="330" height="64" decoding="async">
-        </picture>
-        <picture class="fw-nav__logo-pic">
-          <source media="(min-width: 1024px)" type="image/webp"
-                  srcset="/assets/finwy-3d/raster/finwiser-logo-3d-reversed-112h.webp 577w,
-                          /assets/finwy-3d/raster/finwiser-logo-3d-reversed-168h.webp 866w"
-                  sizes="248px">
-          <img class="fw-nav__logo-img fw-nav__logo-img--rev"
-               src="/assets/finwy-3d/finwiser-logo-flat-reversed.svg"
-               alt="" width="330" height="64" decoding="async" aria-hidden="true">
-        </picture>
-      </a>
-      <button class="fw-nav__toggle" type="button" aria-controls="fw-nav-menu" aria-expanded="false" aria-label="Open menu">
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-        <span class="fw-nav__toggle-bar" aria-hidden="true"></span>
-      </button>
-      <div class="fw-nav__scrim" aria-hidden="true"></div>
-      <nav id="fw-nav-menu" class="fw-nav__menu" aria-label="Primary">
-        <ul class="fw-nav__list">
-          <li style="--li:0"><a class="fw-nav__link" href="/#acc">What it does</a></li>
-          <li style="--li:1"><a class="fw-nav__link" href="/#acc">How it works</a></li>
-          <li style="--li:2"><a class="fw-nav__link" href="/#cost">Pricing</a></li>
-          <li style="--li:3"><a class="fw-nav__link" href="/#cost">Team</a></li>
-          <li style="--li:4"><a class="fw-nav__link" href="/faq.html">Help</a></li>
-          <li style="--li:5"><a class="fw-nav__cta" href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <header class="nav"><a href="/"><img width="330" height="64" src="/assets/home/img/logo.svg" alt="Finwiser home"></a><nav aria-label="Main"><a href="/#acc">What Finwy does</a><a href="/#safe">Safety</a><a href="/#cost">Price</a><a href="/complaints.html">Complaints 0/0</a></nav><a class="home-btn" href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></header>
 
   <nav class="legal-crumb" aria-label="Breadcrumb">
     <div class="legal-crumb__inner caption">
@@ -226,60 +173,10 @@
   <!-- ============================================================ -->
   <!-- §15 — FOOTER  (markup mirrors index.html §15)                 -->
   <!-- ============================================================ -->
-  <footer class="site-footer" role="contentinfo" data-theme="dark">
-    <div class="site-footer__inner">
-      <div class="site-footer__top">
-        <div class="site-footer__brand">
-          <h3>Finwiser</h3>
-          <p>An AI-powered, SEBI-regulated Financial Operating System for India&rsquo;s middle class. For the salaried Indians the industry forgot.</p>
-        </div>
-        <nav class="site-footer__col" aria-label="Footer &mdash; Product">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="https://play.google.com/store/apps/details?id=org.finwiser.app">Get the app</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=org.finwiser.app" target="_blank" rel="noopener noreferrer">Google Play</a></li>
-            <li><a href="/#cost">Pricing</a></li>
-            <li><a href="/#acc">How it works</a></li>
-            <li><a href="/#cost">Team</a></li>
-            <li><a href="/faq.html">Help</a></li>
-            <li><a href="/fw-deck-2026/">For investors &mdash; read the deck</a></li>
-          </ul>
-        </nav>
-        <nav class="site-footer__col" id="legal" aria-label="Footer &mdash; Compliance">
-          <h3>Compliance</h3>
-          <ul>
-            <li><a href="/terms.html">Terms &amp; Conditions</a></li>
-            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="/investor-charter.html">Investor Charter</a></li>
-            <li><a href="/investment-advisory-agreement.html">Advisory Agreement</a></li>
-            <li><a href="/disclosures.html">Disclosures</a></li>
-            <li><a href="/disclosures.html#section-9">Compliance Audit</a></li>
-            <li><a href="/complaints.html">Grievances</a></li>
-            <li><a href="/accessibility.html">Accessibility</a></li>
-          </ul>
-        </nav>
-        <nav class="site-footer__col" aria-label="Footer &mdash; Account">
-          <h3>Account</h3>
-          <ul>
-            <li><a href="/delete-account.html">Delete your account</a></li>
-            <li><a href="/faq.html">Help</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="site-footer__legal">
-        <p><strong>Chandrachuda Sarma Yemmanuru (Proprietor: Finwiser)</strong> &middot; SEBI Registered Investment Adviser &middot; Reg. No. INA000021331 &middot; BSE Enlistment 2408 &middot; NISM Reg. NISM-202500082015</p>
-        <p>Principal / Registered Office: H.No. 181, 14th Cross, Bluejay Atmosphere Phase II, Andhrahalli Main Road, Nagasandra Post, Bengaluru &ndash; 560073, Karnataka, India.</p>
-        <p>Grievance Redressal Officer: Chandrachuda Sarma Yemmanuru &middot; <a href="mailto:helpdesk@finwiser.org">helpdesk@finwiser.org</a> &middot; +91 88012 94657 &middot; Acknowledgement T+1 working day &middot; Resolution target T+7 &middot; Outer limit T+21 working days.</p>
-        <p><em>Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.</em></p>
-        <p>For grievances unresolved by the Adviser, escalate via SEBI SCORES at <a href="https://scores.sebi.gov.in" target="_blank" rel="noopener noreferrer">scores.sebi.gov.in</a> or the SmartODR platform at <a href="https://smartodr.in" target="_blank" rel="noopener noreferrer">smartodr.in</a>. SEBI Toll-Free: 1800 22 7575 / 1800 266 7575.</p>
-      </div>
-
-      <div class="site-footer__copyright">
-        <span>&copy; 2025&ndash;2026 Finwiser. All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="home-foot"><div class="cols"><div><img width="330" height="64" src="/assets/home/img/logo-rev.svg" alt="Finwiser"></div>
+ <ul><li><a href="/faq.html">Questions and help</a></li><li><a href="/surplus-calculator.html">Try it with your own amount</a></li><li><a href="/account-aggregator.html">How Account Aggregator works</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="/delete-account.html">Delete your account</a></li><li><a href="/fw-deck-2026/">For investors</a></li></ul>
+ <ul><li><a href="/terms.html">Terms and conditions</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li><li><a href="/investor-charter.html">Investor charter</a></li><li><a href="/investment-advisory-agreement.html">Advisory agreement</a></li><li><a href="/disclosures.html">Disclosures and compliance audit</a></li><li><a href="/complaints.html">Grievances and complaints data</a></li></ul></div>
+ <div class="law"><p>Chandrachuda Sarma Yemmanuru (Proprietor: Finwiser). SEBI Registered Investment Adviser, Reg. No. INA000021331. BSE Enlistment 2408. NISM Reg. NISM-202500082015.</p><p>Principal / Registered Office: H.No. 181, 14th Cross, Bluejay Atmosphere Phase II, Andhrahalli Main Road, Nagasandra Post, Bengaluru – 560073, Karnataka, India.</p><p>Grievance Redressal Officer: Chandrachuda Sarma Yemmanuru, helpdesk@finwiser.org, +91 88012 94657. Acknowledgement T+1 working day, resolution target T+7, outer limit T+21 working days. Unresolved: scores.sebi.gov.in or smartodr.in. SEBI Toll-Free: 1800 22 7575 / 1800 266 7575.</p><p>Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p><p>Registration granted by SEBI, enlistment with IAASB and certification from NISM in no way guarantee performance of the IA or provide any assurance of returns to investors.</p><p>© 2025–2026 Finwiser. All rights reserved.</p></div></footer>
 
   <button class="fw-totop" type="button" aria-label="Back to top" data-visible="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V6"/><path d="M5 13l7-7 7 7"/></svg>
@@ -361,71 +258,10 @@
         toTop.addEventListener('click', function () {
           var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-          focusNoScroll(document.querySelector('.fw-nav__logo'));
+          focusNoScroll(document.querySelector('.nav a'));
         });
         sync();
       }
-    })();
-    // ============================================================
-    // NAV — adaptive material (UI U6/§8.7, Motion M7).
-    // Two independent signals, both IntersectionObserver, no scroll handler:
-    //   1. is-scrolled  — a sentinel 8px tall at the very top of the document.
-    //   2. is-over-dark — a 1px-tall band immediately under the bar; whichever
-    //      [data-theme] section intersects it owns the bar's colour.
-    // ============================================================
-    (function () {
-      var nav = document.querySelector('.fw-nav');
-      if (!nav || !('IntersectionObserver' in window)) return;
-
-      // --- 1. hairline + shadow after 8px ---
-      var sentinel = document.createElement('div');
-      sentinel.setAttribute('aria-hidden', 'true');
-      sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none;';
-      document.body.insertBefore(sentinel, document.body.firstChild);
-      new IntersectionObserver(function (es) {
-        nav.classList.toggle('is-scrolled', !es[0].isIntersecting);
-      }, { threshold: 0 }).observe(sentinel);
-
-      // --- 2. dark/light from the section under the bar ---
-      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-theme]'));
-      if (!sections.length) return;
-      var io = null;
-      var lit = [];   // sections currently in the band, in document order
-
-      function navH() {
-        return Math.round(nav.getBoundingClientRect().height) || 64;
-      }
-      function apply() {
-        // The band is 1px, so normally exactly one section is in it. If a section
-        // boundary sits exactly under the bar, take the LAST one — that is the one
-        // whose ground is about to fill the frame.
-        if (!lit.length) return;
-        var el = lit[lit.length - 1];
-        nav.classList.toggle('is-over-dark', el.getAttribute('data-theme') === 'dark');
-      }
-      function build() {
-        if (io) io.disconnect();
-        var h = navH();
-        var bottom = -(window.innerHeight - h - 1);
-        io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            var i = lit.indexOf(e.target);
-            if (e.isIntersecting && i === -1) lit.push(e.target);
-            else if (!e.isIntersecting && i !== -1) lit.splice(i, 1);
-          });
-          lit.sort(function (a, b) {
-            return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-          });
-          apply();
-        }, { rootMargin: (-h) + 'px 0px ' + bottom + 'px 0px', threshold: 0 });
-        lit = [];
-        sections.forEach(function (el) { io.observe(el); });
-      }
-      build();
-      var rt;
-      addEventListener('resize', function () {
-        clearTimeout(rt); rt = setTimeout(build, 150);
-      }, { passive: true });
     })();
   </script>
 <script>
@@ -440,10 +276,10 @@
   document.addEventListener('focusin', function (e) {
     var el = e.target;
     if (!el || el === document.body || !el.getBoundingClientRect) return;
-    if (el.closest && el.closest('.fw-nav, .fw-totop, .skip-link')) return;
+    if (el.closest && el.closest('.nav, .fw-totop, .skip-link')) return;
     var r = el.getBoundingClientRect();
     if (!r.width && !r.height) return;
-    var nav = document.querySelector('.fw-nav');
+    var nav = document.querySelector('.nav');
     var top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
     var tall = r.height > window.innerHeight - top - 32;
     if (r.top >= top && (r.bottom <= window.innerHeight || (tall && r.top <= window.innerHeight / 2))) return;
